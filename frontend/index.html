@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Project Management Portal</title>
+  <meta name="description" content="Sign in to your Project Management Portal account to manage projects and tasks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Toast Notification Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Global Spinner -->
+<div class="spinner-overlay" id="spinnerOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Login Page -->
+<main class="auth-page">
+  <div class="auth-container animate-fadeInUp">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="logo-icon">🚀</div>
+      <h1>ProjectHub</h1>
+      <p>Your all-in-one project management solution</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="subtitle">Sign in to your account to continue</p>
+
+      <form id="loginForm" novalidate>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email"
+              placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <span class="form-error" id="emailError">Please enter a valid email.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" name="password"
+              placeholder="Enter your password" autocomplete="current-password" required />
+            <button type="button" class="input-toggle" id="passwordToggle" aria-label="Toggle password visibility">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="form-error" id="passwordError">Password is required.</span>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="form-group d-flex" style="justify-content:space-between;align-items:center;">
+          <div class="checkbox-group">
+            <input type="checkbox" id="rememberMe" name="rememberMe" />
+            <label for="rememberMe">Remember me for 30 days</label>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn">
+          <div class="spinner-btn"></div>
+          <span class="btn-text">Sign In</span>
+          <i class="fas fa-arrow-right btn-text"></i>
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Auth Footer -->
+    <div class="auth-footer">
+      Don't have an account? <a href="register.html">Create one now</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

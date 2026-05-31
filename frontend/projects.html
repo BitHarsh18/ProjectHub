@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — ProjectHub</title>
+  <meta name="description" content="Manage all your projects — create, edit, and track progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="spinner-overlay" id="spinnerOverlay"><div class="spinner"></div></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <div class="logo-icon">🚀</div>
+        <span>ProjectHub</span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><i class="fas fa-grid-2"></i></span>Dashboard</a>
+      <a href="projects.html" class="nav-item active"><span class="nav-icon"><i class="fas fa-folder-open"></i></span>Projects</a>
+      <a href="tasks.html" class="nav-item"><span class="nav-icon"><i class="fas fa-list-check"></i></span>All Tasks</a>
+      <span class="nav-section-label" style="margin-top:1rem;">Account</span>
+      <a href="profile.html" class="nav-item"><span class="nav-icon"><i class="fas fa-user-circle"></i></span>Profile</a>
+      <button class="nav-item" id="logoutBtn" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;color:var(--accent-danger);">
+        <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarUserName">Loading...</div>
+          <div class="user-email" id="sidebarUserEmail">...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title">Projects</span>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="openCreateProjectModal">
+          <i class="fas fa-plus"></i> New Project
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>All Projects</h2>
+          <p>Manage and track all your projects in one place</p>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+        <div class="section-loader" style="grid-column:1/-1;">
+          <div class="spinner"></div><span>Loading projects...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ── Create / Edit Project Modal ── -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="projectModalTitle">Create New Project</h3>
+      <button class="modal-close" id="closeProjectModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="projectForm" novalidate>
+        <input type="hidden" id="projectId" name="projectId" />
+
+        <div class="form-group">
+          <label for="projectName">Project Name <span class="required-star">*</span></label>
+          <input type="text" id="projectName" name="project_name" placeholder="e.g., E-Commerce Website" required />
+          <span class="form-error" id="projectNameError">Project name is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="projectDesc">Description</label>
+          <textarea id="projectDesc" name="description" placeholder="Briefly describe the project goals and scope..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Start Date <span class="required-star">*</span></label>
+            <input type="date" id="startDate" name="start_date" required />
+            <span class="form-error" id="startDateError">Start date is required.</span>
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date <span class="required-star">*</span></label>
+            <input type="date" id="endDate" name="end_date" required />
+            <span class="form-error" id="endDateError">End date is required.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="projectStatus">Status</label>
+          <select id="projectStatus" name="status">
+            <option value="Active">Active</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelProjectModal">Cancel</button>
+      <button class="btn btn-primary" id="saveProjectBtn">
+        <div class="spinner-btn"></div>
+        <span class="btn-text">Create Project</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Delete Confirm Modal ── -->
+<div class="modal-overlay" id="deleteProjectModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Delete Project</h3>
+      <button class="modal-close" id="closeDeleteProjectModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-secondary); font-size:.9rem; line-height:1.6;">
+        Are you sure you want to delete <strong id="deleteProjectName" style="color:var(--text-primary);">this project</strong>?
+        All tasks inside it will also be permanently deleted.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelDeleteProject">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteProject">
+        <div class="spinner-btn"></div>
+        <span class="btn-text"><i class="fas fa-trash"></i> Delete</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks — ProjectHub</title>
+  <meta name="description" content="View, filter, and manage all tasks across your projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="spinner-overlay" id="spinnerOverlay"><div class="spinner"></div></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <div class="logo-icon">🚀</div>
+        <span>ProjectHub</span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><i class="fas fa-grid-2"></i></span>Dashboard</a>
+      <a href="projects.html" class="nav-item"><span class="nav-icon"><i class="fas fa-folder-open"></i></span>Projects</a>
+      <a href="tasks.html" class="nav-item active"><span class="nav-icon"><i class="fas fa-list-check"></i></span>All Tasks</a>
+      <span class="nav-section-label" style="margin-top:1rem;">Account</span>
+      <a href="profile.html" class="nav-item"><span class="nav-icon"><i class="fas fa-user-circle"></i></span>Profile</a>
+      <button class="nav-item" id="logoutBtn" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;color:var(--accent-danger);">
+        <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarUserName">Loading...</div>
+          <div class="user-email" id="sidebarUserEmail">...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title">Tasks</span>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="openCreateTaskModal">
+          <i class="fas fa-plus"></i> Add Task
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>All Tasks</h2>
+          <p>Manage, filter, and track all your tasks</p>
+        </div>
+      </div>
+
+      <!-- Project Selector -->
+      <div class="card mb-3">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <label style="color:var(--text-secondary);font-size:.875rem;font-weight:500;white-space:nowrap;">
+            <i class="fas fa-folder" style="margin-right:.4rem;color:var(--accent-primary);"></i>Select Project:
+          </label>
+          <select id="projectSelector" class="filter-select" style="flex:1;min-width:200px;">
+            <option value="">-- Choose a project --</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="filters-bar">
+        <div class="search-input-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="taskSearch" placeholder="Search tasks by title..." />
+        </div>
+        <select id="filterStatus" class="filter-select">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <select id="filterPriority" class="filter-select">
+          <option value="">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <!-- Task Completion Bar (per project) -->
+      <div id="projectCompletionBar" class="card mb-3" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;">
+          <span style="font-size:.875rem;font-weight:600;color:var(--text-secondary);">Project Completion</span>
+          <span style="font-size:.875rem;font-weight:700;color:var(--accent-primary);" id="completionPct">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="completionBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Tasks List -->
+      <div class="tasks-list" id="tasksList">
+        <div class="section-loader"><div class="spinner"></div><span>Select a project to view tasks...</span></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ── Create / Edit Task Modal ── -->
+<div class="modal-overlay" id="taskModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="taskModalTitle">Add New Task</h3>
+      <button class="modal-close" id="closeTaskModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" name="taskId" />
+        <input type="hidden" id="taskProjectId" name="project_id" />
+
+        <div class="form-group">
+          <label for="taskProjectSelect">Project <span class="required-star">*</span></label>
+          <select id="taskProjectSelect" name="project_id" required>
+            <option value="">-- Select Project --</option>
+          </select>
+          <span class="form-error" id="taskProjectError">Please select a project.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="taskTitle">Task Title <span class="required-star">*</span></label>
+          <input type="text" id="taskTitle" name="title" placeholder="e.g., Design login page UI" required />
+          <span class="form-error" id="taskTitleError">Task title is required.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="taskDesc">Description</label>
+          <textarea id="taskDesc" name="description" placeholder="Describe what needs to be done..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="assignedTo">Assigned To</label>
+            <input type="text" id="assignedTo" name="assigned_to" placeholder="Team member name" />
+          </div>
+          <div class="form-group">
+            <label for="dueDate">Due Date <span class="required-star">*</span></label>
+            <input type="date" id="dueDate" name="due_date" required />
+            <span class="form-error" id="dueDateError">Due date is required.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="priority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus" name="status">
+              <option value="Pending" selected>Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelTaskModal">Cancel</button>
+      <button class="btn btn-primary" id="saveTaskBtn">
+        <div class="spinner-btn"></div>
+        <span class="btn-text">Add Task</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Delete Task Confirm Modal ── -->
+<div class="modal-overlay" id="deleteTaskModal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header">
+      <h3 class="modal-title">Delete Task</h3>
+      <button class="modal-close" id="closeDeleteTaskModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-secondary);font-size:.9rem;line-height:1.6;">
+        Are you sure you want to permanently delete the task
+        <strong id="deleteTaskName" style="color:var(--text-primary);">this task</strong>?
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelDeleteTask">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteTask">
+        <div class="spinner-btn"></div>
+        <span class="btn-text"><i class="fas fa-trash"></i> Delete</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/tasks.js"></script>
+</body>
+</html>

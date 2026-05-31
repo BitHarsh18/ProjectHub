@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Project Management Portal</title>
+  <meta name="description" content="Create your Project Management Portal account to start managing projects and tasks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="spinner-overlay" id="spinnerOverlay"><div class="spinner"></div></div>
+
+<main class="auth-page">
+  <div class="auth-container animate-fadeInUp">
+
+    <div class="auth-logo">
+      <div class="logo-icon">🚀</div>
+      <h1>ProjectHub</h1>
+      <p>Start managing your projects smarter</p>
+    </div>
+
+    <div class="auth-card">
+      <h2>Create your account</h2>
+      <p class="subtitle">Fill in the details to get started for free</p>
+
+      <form id="registerForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="fullName" name="full_name"
+              placeholder="John Doe" autocomplete="name" required />
+          </div>
+          <span class="form-error" id="fullNameError">Full name must be at least 2 characters.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email"
+              placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <span class="form-error" id="emailError">Please enter a valid email.</span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" name="password"
+              placeholder="Minimum 6 characters" autocomplete="new-password" required />
+            <button type="button" class="input-toggle" id="passwordToggle" aria-label="Toggle password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="form-error" id="passwordError">Password must be at least 6 characters.</span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password <span class="required-star">*</span></label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="confirmPassword" name="confirmPassword"
+              placeholder="Re-enter your password" autocomplete="new-password" required />
+            <button type="button" class="input-toggle" id="confirmToggle" aria-label="Toggle confirm password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <span class="form-error" id="confirmPasswordError">Passwords do not match.</span>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn">
+          <div class="spinner-btn"></div>
+          <span class="btn-text">Create Account</span>
+          <i class="fas fa-arrow-right btn-text"></i>
+        </button>
+
+      </form>
+    </div>
+
+    <div class="auth-footer">
+      Already have an account? <a href="index.html">Sign in</a>
+    </div>
+
+  </div>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — ProjectHub</title>
+  <meta name="description" content="View and update your ProjectHub profile and account settings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="spinner-overlay" id="spinnerOverlay"><div class="spinner"></div></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="dashboard.html" class="sidebar-logo">
+        <div class="logo-icon">🚀</div>
+        <span>ProjectHub</span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Main</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><i class="fas fa-grid-2"></i></span>Dashboard</a>
+      <a href="projects.html" class="nav-item"><span class="nav-icon"><i class="fas fa-folder-open"></i></span>Projects</a>
+      <a href="tasks.html" class="nav-item"><span class="nav-icon"><i class="fas fa-list-check"></i></span>All Tasks</a>
+      <span class="nav-section-label" style="margin-top:1rem;">Account</span>
+      <a href="profile.html" class="nav-item active"><span class="nav-icon"><i class="fas fa-user-circle"></i></span>Profile</a>
+      <button class="nav-item" id="logoutBtn" style="width:100%;background:none;border:none;text-align:left;cursor:pointer;color:var(--accent-danger);">
+        <span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span>Logout
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarUserName">Loading...</div>
+          <div class="user-email" id="sidebarUserEmail">...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="topbar">
+      <button class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title">Profile</span>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2>My Profile</h2>
+          <p>View and manage your account information</p>
+        </div>
+      </div>
+
+      <!-- Profile Header Card -->
+      <div class="profile-header-card">
+        <div class="profile-avatar" id="profileAvatar">?</div>
+        <div class="profile-info">
+          <h2 id="profileName">Loading...</h2>
+          <p class="profile-email" id="profileEmail">...</p>
+          <p class="profile-joined" id="profileJoined">
+            <i class="fas fa-calendar-alt"></i> Joined ...
+          </p>
+        </div>
+      </div>
+
+      <!-- Update Name -->
+      <div class="profile-section">
+        <h3><i class="fas fa-user-edit" style="margin-right:.5rem;color:var(--accent-primary);"></i>Update Name</h3>
+        <form id="updateNameForm" novalidate>
+          <div class="form-group">
+            <label for="newFullName">Full Name <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="newFullName" name="full_name" placeholder="Enter your full name" />
+            </div>
+            <span class="form-error" id="nameError">Name must be at least 2 characters.</span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="updateNameBtn">
+            <div class="spinner-btn"></div>
+            <span class="btn-text"><i class="fas fa-save"></i> Save Name</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Change Password -->
+      <div class="profile-section">
+        <h3><i class="fas fa-shield-halved" style="margin-right:.5rem;color:var(--accent-secondary);"></i>Change Password</h3>
+        <form id="updatePasswordForm" novalidate>
+          <div class="form-group">
+            <label for="oldPassword">Current Password <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="oldPassword" name="old_password" placeholder="Enter current password" />
+              <button type="button" class="input-toggle" id="oldPassToggle"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="oldPasswordError">Current password is required.</span>
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New Password <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="newPassword" name="new_password" placeholder="Minimum 6 characters" />
+              <button type="button" class="input-toggle" id="newPassToggle"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="newPasswordError">New password must be at least 6 characters.</span>
+          </div>
+          <div class="form-group">
+            <label for="confirmNewPassword">Confirm New Password <span class="required-star">*</span></label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirmNewPassword" placeholder="Confirm new password" />
+              <button type="button" class="input-toggle" id="confirmNewPassToggle"><i class="fas fa-eye"></i></button>
+            </div>
+            <span class="form-error" id="confirmNewPasswordError">Passwords do not match.</span>
+          </div>
+          <button type="submit" class="btn btn-primary" id="updatePasswordBtn">
+            <div class="spinner-btn"></div>
+            <span class="btn-text"><i class="fas fa-key"></i> Update Password</span>
+          </button>
+        </form>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
