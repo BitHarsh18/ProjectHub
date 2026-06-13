@@ -1,3 +1,7 @@
+#CERTIFICATE
+<img width="800" height="565" alt="1713810392235" src="https://github.com/user-attachments/assets/5784b40d-8dcc-41a6-948f-066d961d5ef8" />
+
+
 # 🚀 ProjectHub — Full-Stack Project Management Portal
 
 A complete **B.Tech internship-level** project management web application demonstrating secure authentication, responsive UI design, and database integration.
